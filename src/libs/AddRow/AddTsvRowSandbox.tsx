@@ -3,7 +3,7 @@ import React from 'react'
 import useTsvData from '../../core/hooks/useTsvData'
 import useAddTsv from './hooks/useAddTsv'
 import AddRowButton from './components/AddRowButton'
-import AddRowDialog from './components/AddRowDialog'
+import AddRowDialogModeless from './components/AddRowDialogModeless'
 import AddRowForm from './components/AddRowForm'
 import { titusTsvs } from '../../assets/titusTsvs'
 import { getChapterVerse } from '../../core/tsvRowUtils'
@@ -100,7 +100,7 @@ const AddTsvRowSandbox: React.FC = () => {
   return (
     <div>
       <AddRowButton onClick={openAddRowDialog} />
-      <AddRowDialog
+      <AddRowDialogModeless
         open={isAddRowDialogOpen}
         onClose={closeAddRowDialog}
         onSubmit={submitRowEdits}
