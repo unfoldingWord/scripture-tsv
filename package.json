@@ -1,6 +1,6 @@
 {
   "name": "scripture-tsv",
-  "version": "1.2.1-beta.0",
+  "version": "1.2.1-beta.2",
   "repository": "https://github.com/unfoldingWord/scripture-tsv.git",
   "main": "./dist/scripture-tsv.cjs.js",
   "module": "./dist/scripture-tsv.es.js",
@@ -30,7 +30,7 @@
     "prepublishOnly": "rm -rf ./dist && pnpm run build",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "pack-next": "yarn version --prerelease --preid=beta --no-git-tag-version && yarn && yarn run prepublishOnly && yarn pack",
+    "pack:next": "npm run bump:beta && pnpm i && npm run prepublishOnly && npm pack",
     "bump:beta": "npm version prerelease --preid=beta --no-git-tag-version"
   },
   "dependencies": {
