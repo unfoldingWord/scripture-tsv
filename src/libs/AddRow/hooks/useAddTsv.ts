@@ -1,5 +1,8 @@
 import { useState, useMemo } from 'react'
-import { rowGenerate, getColumnsFilterOptions } from '../../../core/tsvRowUtils'
+import {
+  rowGenerateFromRow,
+  getColumnsFilterOptions,
+} from '../../../core/tsvRowUtils'
 import flattenObject from '../../../core/flattenTsvObject'
 import { isValidScriptureTSV } from '../../../core/scriptureTsvValidation'
 import {
@@ -7,19 +10,25 @@ import {
   ChapterNum,
   VerseNum,
   TSVRow,
+  ItemIndex,
 } from '../../../types/TsvTypes'
 
 interface UseAddTsvProps {
   tsvs: ScriptureTSV
   chapter: ChapterNum
   verse: VerseNum
+  /** row of the current verse to copy into a new row when openAddRowDialog is not given one */
+  itemIndex?: ItemIndex
   columnsFilter: string[]
   addRowToTsv: (newRow: TSVRow | {}) => void
 }
 
 interface UseAddTsvReturn {
   isAddRowDialogOpen: boolean
-  openAddRowDialog: () => void
+  /** Opens the dialog with a new row copied from a row of the current verse: the given
+   * row index or TSV row, otherwise the itemIndex row. Without one the new row gets
+   * generated defaults. Anything else, such as a click event, is ignored. */
+  openAddRowDialog: (source?: ItemIndex | TSVRow | unknown) => void
   closeAddRowDialog: () => void
   submitRowEdits: () => void
   newRow: TSVRow | {}
@@ -63,6 +72,7 @@ const useAddTsv = ({
   tsvs,
   chapter,
   verse,
+  itemIndex,
   columnsFilter,
   addRowToTsv,
 }: UseAddTsvProps): UseAddTsvReturn => {
@@ -84,9 +94,24 @@ const useAddTsv = ({
     return {}
   }, [columnsFilter, tsvs])
 
-  const openAddRowDialog = () => {
+  const openAddRowDialog = (source?: ItemIndex | TSVRow | unknown) => {
+    let sourceRow: TSVRow | null = null
+    // a row object (a click event has no Reference)
+    if (
+      typeof source === 'object' &&
+      source !== null &&
+      typeof (source as TSVRow).Reference === 'string'
+    ) {
+      sourceRow = source as TSVRow
+    } else {
+      const rowIndex = typeof source === 'number' ? source : itemIndex
+      const verseRows = (tsvs as any)?.[chapter]?.[verse]
+      if (typeof rowIndex === 'number' && Array.isArray(verseRows)) {
+        sourceRow = verseRows[rowIndex] || null
+      }
+    }
     setIsAddRowDialogOpen(true)
-    setNewRow(rowGenerate(tsvs, chapter, verse))
+    setNewRow(rowGenerateFromRow(tsvs, chapter, verse, sourceRow))
   }
 
   const closeAddRowDialog = () => {

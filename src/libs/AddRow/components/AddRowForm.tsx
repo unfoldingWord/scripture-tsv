@@ -8,6 +8,9 @@ interface AddRowFormProps {
   columnsFilterOptions: { [column: string]: string[] }
   /** optional content (such as a button) shown next to the field of a column */
   fieldAdornments?: { [column: string]: ReactNode }
+  /** optional text shown under the field of a column, such as a warning about its value
+   * (rendered inside a <p>, so use inline elements) */
+  fieldHelperTexts?: { [column: string]: ReactNode }
 }
 
 const AddRowForm: React.FC<AddRowFormProps> = ({
@@ -15,10 +18,12 @@ const AddRowForm: React.FC<AddRowFormProps> = ({
   changeRowValue,
   columnsFilterOptions,
   fieldAdornments,
+  fieldHelperTexts,
 }) => {
   const renderedRowInputs = Object.entries(newRow).map(
     ([columnName, value]) => {
       const shouldUseAutocomplete = columnsFilterOptions[columnName]?.length > 0
+      const helperText = fieldHelperTexts?.[columnName] || undefined
 
       const field = shouldUseAutocomplete ? (
         <Autocomplete
@@ -32,7 +37,12 @@ const AddRowForm: React.FC<AddRowFormProps> = ({
             changeRowValue(columnName, newValue)
           }}
           renderInput={params => (
-            <TextField {...params} label={columnName} margin="normal" />
+            <TextField
+              {...params}
+              label={columnName}
+              margin="normal"
+              helperText={helperText}
+            />
           )}
           freeSolo
           sx={{ flex: 1 }}
@@ -46,6 +56,7 @@ const AddRowForm: React.FC<AddRowFormProps> = ({
           label={columnName}
           margin="normal"
           onChange={event => changeRowValue(columnName, event.target.value)}
+          helperText={helperText}
           fullWidth
         />
       )

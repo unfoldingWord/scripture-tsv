@@ -1,6 +1,6 @@
 {
   "name": "scripture-tsv",
-  "version": "1.2.1-beta.3",
+  "version": "1.2.1-beta.7",
   "repository": "https://github.com/unfoldingWord/scripture-tsv.git",
   "main": "./dist/scripture-tsv.cjs.js",
   "module": "./dist/scripture-tsv.es.js",

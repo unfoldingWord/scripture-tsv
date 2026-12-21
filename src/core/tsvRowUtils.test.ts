@@ -10,6 +10,7 @@ import {
   getChapterVerse,
   calculateRowsLengthIndex,
   rowGenerate,
+  rowGenerateFromRow,
   generateRandomUID,
   randomId,
   getColumnsFilterOptions,
@@ -137,6 +138,55 @@ describe('TSV Row Utils', () => {
       }
       const newRow = rowGenerate(tsvs, 1 as ChapterNum, 2 as VerseNum)
       expect(newRow.A).toEqual('common')
+    })
+  })
+
+  describe('rowGenerateFromRow', () => {
+    const tsvs: ScriptureTSV = {
+      '1': {
+        '1': [{ Reference: '1:1', ID: 'a123', A: '1', B: 'x' }],
+        '2': [
+          { Reference: '1:2', ID: 'b234', A: '2', B: 'y' },
+          { Reference: '1:2', ID: 'c345', A: '3', B: 'z' },
+        ],
+      },
+    }
+
+    it('should copy the values of the source row with a new ID', () => {
+      const sourceRow = tsvs['1']['2'][1]
+      const newRow = rowGenerateFromRow(
+        tsvs,
+        1 as ChapterNum,
+        2 as VerseNum,
+        sourceRow
+      )
+      expect(newRow).toMatchObject({ Reference: '1:2', A: '3', B: 'z' })
+      expect(newRow.ID).toMatch(/^[a-zA-Z][a-zA-Z0-9]*$/)
+      expect(['a123', 'b234', 'c345']).not.toContain(newRow.ID)
+      expect(Object.keys(newRow).sort()).toEqual(['A', 'B', 'ID', 'Reference'])
+    })
+
+    it('should not change the source row', () => {
+      const sourceRow = { Reference: '1:2', ID: 'b234', A: '2', B: 'y' }
+      rowGenerateFromRow(tsvs, 1 as ChapterNum, 2 as VerseNum, sourceRow)
+      expect(sourceRow).toEqual({ Reference: '1:2', ID: 'b234', A: '2', B: 'y' })
+    })
+
+    it('should ignore columns the tsvs do not have', () => {
+      const sourceRow = { Reference: '1:2', ID: 'b234', A: '2', B: 'y', glQuote: 'extra' }
+      const newRow = rowGenerateFromRow(
+        tsvs,
+        1 as ChapterNum,
+        2 as VerseNum,
+        sourceRow
+      )
+      expect(newRow).not.toHaveProperty('glQuote')
+    })
+
+    it('should be the same as rowGenerate without a source row', () => {
+      const newRow = rowGenerateFromRow(tsvs, 1 as ChapterNum, 2 as VerseNum)
+      expect(newRow.Reference).toEqual('1:2')
+      expect(Object.keys(newRow).sort()).toEqual(['A', 'B', 'ID', 'Reference'])
     })
   })
 
