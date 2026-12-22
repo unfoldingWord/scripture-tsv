@@ -32,9 +32,9 @@
     <br />
     <a href="https://github.com/unfoldingWord-box3/next-js-template">View Demo</a>
     ·
-    <a href="https://github.com/unfoldingWord/scripture-tsv/issues">Report Bug</a>
+    <a href="https://github.com/unfoldingWord/uw-scripture-tsv/issues">Report Bug</a>
     ·
-    <a href="https://github.com/unfoldingWord/scripture-tsv/issues">Request Feature</a> -->
+    <a href="https://github.com/unfoldingWord/uw-scripture-tsv/issues">Request Feature</a> -->
   </p> 
 </div>
 
@@ -116,7 +116,7 @@ Things you need to use the software and how to install them.
 1. Clone the repo
 
    ```sh
-   git clone https://github.com/unfoldingWord/scripture-tsv.git
+   git clone https://github.com/unfoldingWord/uw-scripture-tsv.git
    ```
 
 > NOTE: alternativiely, the repo may be forked.
@@ -188,7 +188,7 @@ Potential Ideas:
 - [ ] Prototype
 - [ ] MVP -->
 
-See the [open issues](https://github.com/unfoldingWord/scripture-tsv/issues) for a full list of proposed features (and known issues).
+See the [open issues](https://github.com/unfoldingWord/uw-scripture-tsv/issues) for a full list of proposed features (and known issues).
 
 <p align="right"><a href="#top">back to top</a></p>
 
@@ -225,7 +225,7 @@ Distributed under the MIT License. See [LICENSE](LICENSE) for more information.
 
 unfoldingWord - [@unfoldingWord](https://twitter.com/unfoldingWord) - info@unfoldingWord.org
 
-Project Link: [https://github.com/unfoldingWord/scripture-tsv](https://github.com/unfoldingWord/scripture-tsv)
+Project Link: [https://github.com/unfoldingWord/uw-scripture-tsv](https://github.com/unfoldingWord/uw-scripture-tsv)
 
 <p align="right"><a href="#top">back to top</a></p>
 
@@ -243,14 +243,14 @@ Project Link: [https://github.com/unfoldingWord/scripture-tsv](https://github.co
 <!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
 
 [contributors-shield]: https://img.shields.io/github/contributors/unfoldingWord-box3/next-js-template.svg?style=for-the-badge
-[contributors-url]: https://github.com/unfoldingWord/scripture-tsv/graphs/contributors
+[contributors-url]: https://github.com/unfoldingWord/uw-scripture-tsv/graphs/contributors
 [forks-shield]: https://img.shields.io/github/forks/unfoldingWord-box3/next-js-template.svg?style=for-the-badge
-[forks-url]: https://github.com/unfoldingWord/scripture-tsv/network/members
+[forks-url]: https://github.com/unfoldingWord/uw-scripture-tsv/network/members
 [stars-shield]: https://img.shields.io/github/stars/unfoldingWord-box3/next-js-template.svg?style=for-the-badge
-[stars-url]: https://github.com/unfoldingWord/scripture-tsv/stargazers
+[stars-url]: https://github.com/unfoldingWord/uw-scripture-tsv/stargazers
 [issues-shield]: https://img.shields.io/github/issues/unfoldingWord-box3/next-js-template.svg?style=for-the-badge
-[issues-url]: https://github.com/unfoldingWord/scripture-tsv/issues
+[issues-url]: https://github.com/unfoldingWord/uw-scripture-tsv/issues
 [license-shield]: https://img.shields.io/github/license/unfoldingWord-box3/next-js-template.svg?style=for-the-badge
-[license-url]: https://github.com/unfoldingWord/scripture-tsv/blob/master/LICENSE
+[license-url]: https://github.com/unfoldingWord/uw-scripture-tsv/blob/master/LICENSE
 [linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
 [product-screenshot]: images/screenshot.png

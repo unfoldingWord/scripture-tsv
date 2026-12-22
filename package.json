@@ -1,17 +1,17 @@
 {
-  "name": "scripture-tsv",
-  "version": "2.0.0",
-  "repository": "https://github.com/unfoldingWord/scripture-tsv.git",
-  "main": "./dist/scripture-tsv.cjs.js",
-  "module": "./dist/scripture-tsv.es.js",
+  "name": "uw-scripture-tsv",
+  "version": "2.0.2",
+  "repository": "https://github.com/unfoldingWord/uw-scripture-tsv.git",
+  "main": "./dist/uw-scripture-tsv.cjs.js",
+  "module": "./dist/uw-scripture-tsv.es.js",
   "types": "./dist/index.d.ts",
   "files": [
     "dist"
   ],
   "exports": {
     ".": {
-      "import": "./dist/scripture-tsv.es.js",
-      "require": "./dist/scripture-tsv.cjs.js",
+      "import": "./dist/uw-scripture-tsv.es.js",
+      "require": "./dist/uw-scripture-tsv.cjs.js",
       "types": "./dist/index.d.ts"
     }
   },

@@ -8,7 +8,7 @@ import { ChapterNum, VerseNum, ItemIndex } from '../../types/TsvTypes'
 
 /**
  * @description This file is meant to act as a sandbox to display the content
- * of the scripture-tsv library. Currently this sandbox creates a delete TSV
+ * of the uw-scripture-tsv library. Currently this sandbox creates a delete TSV
  * button that utilizes the custom hooks and utility functions contained in
  * the application.
  *
