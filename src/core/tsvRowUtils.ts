@@ -143,6 +143,31 @@ export const rowGenerate = (
 }
 
 /**
+ * Generates a new row for chapter:verse with its values copied from an
+ * existing row, for example the row the user clicked Add on. The new row
+ * gets a new unique ID. Columns the source row doesn't have keep the
+ * defaults from rowGenerate. Without a source row this is rowGenerate.
+ *
+ * @returns new row for the tsvs
+ */
+export const rowGenerateFromRow = (
+  tsvs: ScriptureTSV,
+  chapter: ChapterNum,
+  verse: VerseNum,
+  sourceRow?: TSVRow | null
+): TSVRow => {
+  const newRow = rowGenerate(tsvs, chapter, verse)
+  if (!sourceRow) return newRow
+
+  Object.keys(newRow).forEach(column => {
+    if (column !== 'ID' && column in sourceRow) {
+      newRow[column] = sourceRow[column]
+    }
+  })
+  return newRow
+}
+
+/**
  * Generates a new unique ID for a tsv given already used IDs
  *
  * @returns new unique ID for a new tsv row
