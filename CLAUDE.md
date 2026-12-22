@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-`scripture-tsv` is a published React component library (RCL) from unfoldingWord for creating and editing TSV resources keyed to scripture references (translation notes, translation words, etc.). It came out of `translation-helps-rcl`, which could display and edit TSV rows but could not add, delete or move them. It is consumed by other unfoldingWord apps, so the public API in `src/index.ts` is a compatibility surface.
+`uw-scripture-tsv` is a published React component library (RCL) from unfoldingWord for creating and editing TSV resources keyed to scripture references (translation notes, translation words, etc.). It came out of `translation-helps-rcl`, which could display and edit TSV rows but could not add, delete or move them. It is consumed by other unfoldingWord apps, so the public API in `src/index.ts` is a compatibility surface.
 
 ## Commands
 
